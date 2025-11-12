@@ -1,0 +1,43 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: logging-service
+
+  # MongoDB Configuration
+  data:
+    mongodb:
+      uri: mongodb+srv://andreeffnick2_db_user:aIYYxCBeKjrkzAIz@loggingpainmanagementas.i9102o7.mongodb.net/logging_db
+      auto-index-creation: true
+
+  # Kafka Consumer Configuration
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: logging-service-group
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+
+# Kafka Topics
+kafka:
+  topic:
+    logging-events: logging-events
+
+# Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+# Logging
+logging:
+  level:
+    pain.management.logging: DEBUG
+    org.springframework.kafka: INFO
+    org.springframework.security: DEBUG
+    org.mongodb: INFO
